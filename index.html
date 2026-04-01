@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Surprise 😏</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      background: #111;
+      color: white;
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #btn {
+      position: absolute;
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      background: #ff4757;
+      color: white;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: top 0.2s, left 0.2s;
+    }
+
+    #message {
+      display: none;
+      font-size: 40px;
+      font-weight: bold;
+      color: yellow;
+      text-align: center;
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<button id="btn">Click for Surprise 🎁</button>
+<div id="message">😂 APRIL FOOL 😂</div>
+
+<script>
+  const btn = document.getElementById("btn");
+  const msg = document.getElementById("message");
+
+  // Move button randomly
+  function moveButton() {
+    const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+  }
+
+  // Desktop hover
+  btn.addEventListener("mouseenter", moveButton);
+
+  // Mobile touch
+  btn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveButton();
+  });
+
+  // Long press detection (3 seconds)
+  let timer;
+
+  function startPress() {
+    timer = setTimeout(() => {
+      btn.style.display = "none";
+      msg.style.display = "block";
+
+      // 🔥 Vibrate (works on most Android phones)
+      if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200]);
+      }
+
+    }, 3000);
+  }
+
+  function cancelPress() {
+    clearTimeout(timer);
+  }
+
+  // Mouse events
+  document.body.addEventListener("mousedown", startPress);
+  document.body.addEventListener("mouseup", cancelPress);
+
+  // Touch events
+  document.body.addEventListener("touchstart", startPress);
+  document.body.addEventListener("touchend", cancelPress);
+</script>
+
+</body>
+</html>
